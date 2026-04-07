@@ -5,7 +5,7 @@ import { atprotoClient } from "./client";
 function getActions(mockFetch: (...args: unknown[]) => unknown = () => {}) {
   const plugin = atprotoClient();
   // biome-ignore lint/style/noNonNullAssertion: test helper — getActions is always defined
-  return plugin.getActions!(mockFetch as never, {} as never, {});
+  return plugin.getActions!(mockFetch as never);
 }
 
 describe("atprotoClient", () => {
@@ -51,8 +51,8 @@ describe("atprotoClient", () => {
       callbackURL: "/dashboard",
     });
 
-    expect(result.data.url).toBe("https://pds.example.com/authorize");
-    expect(result.data.redirect).toBe(true);
+    expect(result.data?.url).toBe("https://pds.example.com/authorize");
+    expect(result.data?.redirect).toBe(true);
   });
 
   it("signIn.atproto does not redirect in non-browser environment", async () => {
@@ -82,7 +82,7 @@ describe("atprotoClient", () => {
 
     expect(calls[0].path).toBe("/atproto/session");
     expect((calls[0].opts as Record<string, unknown>).method).toBe("GET");
-    expect(result.data.active).toBe(true);
+    expect(result.data?.active).toBe(true);
   });
 
   it("atproto.restore calls POST /atproto/restore", async () => {
@@ -97,6 +97,6 @@ describe("atprotoClient", () => {
 
     expect(calls[0].path).toBe("/atproto/restore");
     expect((calls[0].opts as Record<string, unknown>).method).toBe("POST");
-    expect(result.data.active).toBe(true);
+    expect(result.data?.active).toBe(true);
   });
 });

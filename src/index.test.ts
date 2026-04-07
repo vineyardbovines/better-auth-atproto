@@ -189,7 +189,7 @@ describe("atproto init", () => {
         ...overrides,
       },
       adapter: mockAdapter(),
-    }) as Parameters<NonNullable<ReturnType<typeof atproto>["init"]>>[0];
+    }) as unknown as Parameters<NonNullable<ReturnType<typeof atproto>["init"]>>[0];
 
   function mockAdapter() {
     return {
@@ -262,7 +262,7 @@ describe("DB-backed state store", () => {
         basePath: "/api/auth",
       },
       adapter,
-    } as Parameters<NonNullable<ReturnType<typeof atproto>["init"]>>[0]);
+    } as unknown as Parameters<NonNullable<ReturnType<typeof atproto>["init"]>>[0]);
 
     // The plugin should have initialized without error,
     // meaning the stores were accepted by NodeOAuthClient
