@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:better-auth.com)",
+      "Bash(curl -s 'https://api.github.com/repos/bluesky-social/atproto/contents/packages/oauth' -H 'Accept: application/vnd.github.v3+json')",
+      "Bash(python3 -c \"import json,sys; items=json.load\\(sys.stdin\\); [print\\(f''''{i[\"\"name\"\"]} \\({i[\"\"type\"\"]}\\)''''\\) for i in items]\")",
+      "Bash(curl:*)",
+      "WebFetch(domain:www.better-auth.com)",
+      "Bash(bun install:*)",
+      "Bash(bun run:*)",
+      "Bash(find /Users/spence/dev/vineyardbovines/better-auth-bsky/node_modules/better-auth -name *.d.ts -type f)",
+      "Bash(find /Users/spence/dev/vineyardbovines/better-auth-bsky/node_modules/@atproto-labs/simple-store -name *.d.ts -o -name *.d.mts)",
+      "Bash(find /Users/spence/dev/vineyardbovines/better-auth-bsky -maxdepth 1 -name vitest.config.* -o -name jest.config.*)",
+      "Bash(bun add:*)",
+      "Bash(python3 -c \"import sys,json; [print\\(f[''''path''''], f[''''type'''']\\) for f in json.loads\\(sys.stdin.read\\(\\)\\)]\")",
+      "Bash(python3 -c \"import sys,json; tree=json.loads\\(sys.stdin.read\\(\\)\\); [print\\(t[''''path'''']\\) for t in tree.get\\(''''tree'''',[]\\) if t[''''type'''']==''''blob'''']\")",
+      "WebFetch(domain:atproto.com)",
+      "WebFetch(domain:docs.bsky.app)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(npm pack:*)",
+      "Bash(bunx biome:*)",
+      "Bash(bunx tsc:*)"
+    ]
+  }
+}
